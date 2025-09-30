@@ -13,7 +13,7 @@ import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
 public class ClienteWebSocket {
-    private static final String SERVER_WS_URL = "ws://localhost:8080";
+    private static final String SERVER_WS_URL = "ws://87.216.105.4:8080";
     private static WebSocketClient cliente;
     private static Process serveoProcess;
     
@@ -127,8 +127,8 @@ public class ClienteWebSocket {
             System.out.println("🚀 Iniciando Serveo...");
             
             int localPort = 2080;
-            ProcessBuilder pb = new ProcessBuilder("ssh", "-o", "StrictHostKeyChecking=no", "-R",
-                    "80:localhost:" + localPort, "serveo.net");
+            ProcessBuilder pb = new ProcessBuilder("ssh", "-o", "PubkeyAuthentication=no", "-R",
+                    "80:localhost:" + localPort, " nokey@localhost.run");
             
             pb.redirectErrorStream(true);
             serveoProcess = pb.start();

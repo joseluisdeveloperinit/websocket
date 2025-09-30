@@ -8,6 +8,7 @@ import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
 
 public class ServidorWebSocket {
+    private static final String HOST = "0.0.0.0";
     private static final int PORT = 8080;
     private static WebSocketServer server;
     private static final ConcurrentHashMap<WebSocket, String> clientes = new ConcurrentHashMap<>();
@@ -26,7 +27,7 @@ public class ServidorWebSocket {
     }
     
     public static void startWebSocketServer() {
-        server = new WebSocketServer(new InetSocketAddress(PORT)) {
+        server = new WebSocketServer(new InetSocketAddress(HOST,PORT)) {
             @Override
             public void onOpen(WebSocket conn, ClientHandshake handshake) {
                 String clientIp = conn.getRemoteSocketAddress().getAddress().getHostAddress();
